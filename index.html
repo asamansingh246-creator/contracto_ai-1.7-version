@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTRACTO AI</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.9.359/pdf.min.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-2xl mx-auto bg-white rounded-xl shadow-2xl p-6 md:p-8 space-y-6">
+        
+        <div class="text-center">
+            <h1 class="text-3xl font-bold text-gray-900">CONTRACTO AI</h1>
+            <p class="text-gray-600 mt-2">Upload or paste a legal document to identify risks and get solutions.</p>
+        </div>
+
+        <div class="space-y-4">
+            <label for="file-upload" id="file-upload-label" class="file-input-label w-full flex flex-col items-center justify-center p-8 border-2 border-dashed border-gray-300 rounded-lg text-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-gray-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+                <span class="font-semibold text-cyan-600">Click to upload a file</span>
+                <span id="file-name-display" class="text-sm text-gray-500 mt-1">or drag and drop (.pdf, .txt)</span>
+            </label>
+            <input type="file" id="file-upload" accept=".pdf,.txt">
+
+            <div class="flex items-center space-x-2 text-gray-500">
+                <hr class="flex-grow border-t border-gray-300">
+                <span class="text-sm">OR</span>
+                <hr class="flex-grow border-t border-gray-300">
+            </div>
+
+            <div class="space-y-2">
+                <label for="text-input" class="block text-sm font-medium text-gray-700">Paste document text below</label>
+                <textarea id="text-input" rows="8" class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-purple-500 focus:ring-purple-500 sm:text-sm p-3" placeholder="Paste your legal document text here..."></textarea>
+            </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+            <button id="analyze-button" class="flex-1 w-full bg-cyan-500 text-white font-semibold py-3 px-4 rounded-lg hover:bg-cyan-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors" disabled>
+                Analyze for Risks
+            </button>
+            <button id="solution-button" class="flex-1 w-full bg-purple-500 text-white font-semibold py-3 px-4 rounded-lg hover:bg-purple-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-purple-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors" disabled>
+                Generate Solutions
+            </button>
+        </div>
+
+        <div id="results-container" class="pt-6 space-y-4">
+            <div id="loader" class="hidden flex-col items-center justify-center text-center py-8">
+                <svg class="animate-spin h-8 w-8 text-gray-500 mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <p class="font-semibold text-gray-700">Analyzing your document...</p>
+                <p class="text-sm text-gray-500">This may take a moment.</p>
+            </div>
+            
+            <div id="analysis-output"></div>
+
+            <div id="solution-actions" class="hidden pt-4 flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3">
+                <button id="download-pdf-button" class="flex-1 w-full bg-gray-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors">
+                    Download as PDF
+                </button>
+                <button id="share-pdf-button" class="flex-1 w-full bg-green-500 text-white font-semibold py-3 px-4 rounded-lg hover:bg-green-600 transition-colors">
+                    Share PDF
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

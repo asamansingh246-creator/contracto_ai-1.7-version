@@ -1,0 +1,54 @@
+/* style.css */
+
+/* Custom styles for a better file input and overall feel */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Style the custom file upload button */
+.file-input-label {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.file-input-label:hover {
+    background-color: #f9fafb; /* gray-50 */
+    border-color: #06b6d4; /* cyan-500 */
+}
+
+/* Highlight the drag-and-drop area */
+.file-input-label.drag-over {
+    border-color: #06b6d4; /* cyan-500 */
+    transform: scale(1.02);
+    background-color: #ecfeff; /* cyan-50 */
+}
+
+/* Hide the default file input */
+#file-upload {
+    display: none;
+}
+
+/* Specific risk-level colors for visual feedback */
+.risk-high {
+    border-color: #ef4444; /* red-500 */
+}
+.risk-medium {
+    border-color: #f59e0b; /* amber-500 */
+}
+.risk-low {
+    border-color: #22c55e; /* green-500 */
+}
+
+/* Styling for the corrected contract block */
+.corrected-contract-wrapper {
+    background-color: #1f2937; /* gray-800 */
+    color: #f9fafb; /* gray-50 */
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    max-height: 500px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
